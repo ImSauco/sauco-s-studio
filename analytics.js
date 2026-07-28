@@ -3,6 +3,9 @@
   const tagId = document
     .querySelector('meta[name="google-tag-id"]')
     ?.content.trim();
+  const clarityId = document
+    .querySelector('meta[name="microsoft-clarity-id"]')
+    ?.content.trim();
   const banner = document.querySelector('[data-cookie-banner]');
   const acceptButton = document.querySelector('[data-cookie-accept]');
   const rejectButton = document.querySelector('[data-cookie-reject]');
@@ -11,6 +14,7 @@
   const isAnalyticsId = /^G-[A-Z0-9]+$/i.test(tagId || '');
   const isTagManagerId = /^GTM-[A-Z0-9]+$/i.test(tagId || '');
   const hasValidTagId = isAnalyticsId || isTagManagerId;
+  const hasValidClarityId = /^[a-z0-9]+$/i.test(clarityId || '');
 
   const showBanner = () => {
     if (banner) {
@@ -67,6 +71,34 @@
     document.head.append(script);
   };
 
+  const setClarityConsent = (consent) => {
+    if (!hasValidClarityId) {
+      return;
+    }
+
+    window.clarity = window.clarity || function clarity() {
+      (window.clarity.q = window.clarity.q || []).push(arguments);
+    };
+    window.clarity('consentv2', {
+      ad_Storage: 'denied',
+      analytics_Storage: consent,
+    });
+  };
+
+  const loadClarity = () => {
+    if (!hasValidClarityId || document.querySelector('script[data-microsoft-clarity]')) {
+      return;
+    }
+
+    setClarityConsent('granted');
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.dataset.microsoftClarity = '';
+    script.src = `https://www.clarity.ms/tag/${encodeURIComponent(clarityId)}`;
+    document.head.append(script);
+  };
+
   const saveConsent = (consent) => {
     const wasGranted = localStorage.getItem(CONSENT_KEY) === 'granted';
     localStorage.setItem(CONSENT_KEY, consent);
@@ -74,7 +106,9 @@
 
     if (consent === 'granted') {
       loadAnalytics();
+      loadClarity();
     } else {
+      setClarityConsent('denied');
       if (isAnalyticsId) {
         window[`ga-disable-${tagId}`] = true;
       }
@@ -94,6 +128,7 @@
 
   if (storedConsent === 'granted') {
     loadAnalytics();
+    loadClarity();
   } else if (storedConsent !== 'denied') {
     showBanner();
   }

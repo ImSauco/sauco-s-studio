@@ -36,6 +36,7 @@
 	<meta name="robots" content="index, follow">
 	<meta name="theme-color" content="#0B0B0C">
 	<meta name="google-tag-id" content="GTM-TJZHHBL6">
+	<meta name="microsoft-clarity-id" content="xtkvqpo94j">
 	<link rel="canonical" href="https://gomadez.com/">
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="https://gomadez.com/">
@@ -106,7 +107,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="styles.css">
+	<link rel="stylesheet" href="styles.css?v=20260728-cursor">
 </head>
 <!-- #endregion -->
 <body>
@@ -623,8 +624,10 @@
 		<footer class="site-footer">
 			<div class="footer-legal">
 				<p>© 2026 Jaime Gómez Benito. Todos los derechos reservados.</p>
-				<a href="legal/index.html">Aviso legal y privacidad</a>
-				<button class="footer-cookie-settings" type="button" data-cookie-settings>Configurar cookies</button>
+				<div class="footer-legal-links">
+					<a href="legal/index.html">Aviso legal y privacidad</a>
+					<button class="footer-cookie-settings" type="button" data-cookie-settings>Configurar cookies</button>
+				</div>
 			</div>
 		</footer>
 		<!-- #endregion -->
@@ -633,7 +636,7 @@
 	<div class="cookie-banner" data-cookie-banner hidden role="dialog" aria-modal="true" aria-labelledby="cookie-title">
 		<div class="cookie-banner-copy">
 			<strong id="cookie-title">Tu privacidad importa</strong>
-			<p>Uso Google Analytics para entender cómo se utiliza la web y mejorarla. Solo se activará si das tu consentimiento. <a href="legal/index.html#cookies">Más información</a>.</p>
+			<p>Uso Google Analytics y Microsoft Clarity para entender cómo se utiliza la web y mejorarla. Solo se activarán si das tu consentimiento. <a href="legal/index.html#cookies">Más información</a>.</p>
 		</div>
 		<div class="cookie-banner-actions">
 			<button class="button cookie-reject" type="button" data-cookie-reject>Rechazar</button>
@@ -642,7 +645,7 @@
 	</div>
 
 	<!-- Scripts -->
-	<script src="analytics.js"></script>
+	<script src="analytics.js?v=20260728-clarity"></script>
 	<script src="app.js"></script>
 </body>
 </html>
