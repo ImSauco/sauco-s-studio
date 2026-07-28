@@ -35,6 +35,7 @@
 	<meta name="description" content="Jaime Gómez Benito, diseñador de producto digital. UX/UI, dirección visual y desarrollo web para marcas y negocios digitales.">
 	<meta name="robots" content="index, follow">
 	<meta name="theme-color" content="#0B0B0C">
+	<meta name="google-tag-id" content="GTM-TJZHHBL6">
 	<link rel="canonical" href="https://gomadez.com/">
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="https://gomadez.com/">
@@ -623,12 +624,25 @@
 			<div class="footer-legal">
 				<p>© 2026 Jaime Gómez Benito. Todos los derechos reservados.</p>
 				<a href="legal/index.html">Aviso legal y privacidad</a>
+				<button class="footer-cookie-settings" type="button" data-cookie-settings>Configurar cookies</button>
 			</div>
 		</footer>
 		<!-- #endregion -->
 	</div>
 
+	<div class="cookie-banner" data-cookie-banner hidden role="dialog" aria-modal="true" aria-labelledby="cookie-title">
+		<div class="cookie-banner-copy">
+			<strong id="cookie-title">Tu privacidad importa</strong>
+			<p>Uso Google Analytics para entender cómo se utiliza la web y mejorarla. Solo se activará si das tu consentimiento. <a href="legal/index.html#cookies">Más información</a>.</p>
+		</div>
+		<div class="cookie-banner-actions">
+			<button class="button cookie-reject" type="button" data-cookie-reject>Rechazar</button>
+			<button class="button button-primary cookie-accept" type="button" data-cookie-accept>Aceptar analítica</button>
+		</div>
+	</div>
+
 	<!-- Scripts -->
+	<script src="analytics.js"></script>
 	<script src="app.js"></script>
 </body>
 </html>

@@ -5,6 +5,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="robots" content="index, follow">
 	<meta name="description" content="Aviso legal, privacidad y cookies de la web profesional de Jaime Gómez Benito.">
+	<meta name="google-tag-id" content="GTM-TJZHHBL6">
 	<link rel="canonical" href="https://gomadez.com/legal/">
 	<title>Aviso legal y privacidad | Jaime Gómez Benito</title>
 	<link rel="icon" type="image/svg+xml" href="../media/logos/favicon.svg">
@@ -72,9 +73,12 @@
 						<p>No se cederán datos a terceros salvo obligación legal o necesidad técnica/profesional directamente vinculada a la solicitud.</p>
 					</section>
 
-					<section>
+					<section id="cookies">
 						<h2>Cookies</h2>
-						<p>Esta web no instala cookies propias de seguimiento. Los servicios externos enlazados, como LinkedIn o WhatsApp, pueden aplicar sus propias políticas de privacidad y cookies.</p>
+						<p>Con tu consentimiento, este sitio carga Google Tag Manager para gestionar Google Analytics 4 y obtener estadísticas agregadas sobre el uso de la web. La base jurídica del tratamiento es tu consentimiento, que puedes rechazar o retirar en cualquier momento.</p>
+						<p>Google Analytics puede instalar cookies como <code>_ga</code> y <code>_ga_*</code>, con una duración máxima habitual de dos años, y tratar información técnica como páginas visitadas, dispositivo, navegador y ubicación aproximada. No se activa ninguna cookie analítica antes de que la aceptes.</p>
+						<p>Puedes revisar o retirar tu elección desde <button class="legal-cookie-settings" type="button" data-cookie-settings>Configurar cookies</button>. También puedes consultar la <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">política de privacidad de Google</a>.</p>
+						<p>Los servicios externos enlazados, como LinkedIn o WhatsApp, pueden aplicar sus propias políticas de privacidad y cookies al abandonar este sitio.</p>
 					</section>
 
 					<section>
@@ -85,5 +89,16 @@
 			</section>
 		</main>
 	</div>
+	<div class="cookie-banner" data-cookie-banner hidden role="dialog" aria-modal="true" aria-labelledby="cookie-title">
+		<div class="cookie-banner-copy">
+			<strong id="cookie-title">Tu privacidad importa</strong>
+			<p>Uso Google Analytics para entender cómo se utiliza la web y mejorarla. Solo se activará si das tu consentimiento. <a href="#cookies">Más información</a>.</p>
+		</div>
+		<div class="cookie-banner-actions">
+			<button class="button cookie-reject" type="button" data-cookie-reject>Rechazar</button>
+			<button class="button button-primary cookie-accept" type="button" data-cookie-accept>Aceptar analítica</button>
+		</div>
+	</div>
+	<script src="../analytics.js"></script>
 </body>
 </html>
