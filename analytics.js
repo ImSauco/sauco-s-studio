@@ -1,5 +1,11 @@
 (() => {
   const CONSENT_KEY = 'gomadez_analytics_consent';
+  // Si el navegador bloquea el almacenamiento, el consentimiento solo dura esta página.
+  let sessionChoice;
+  function readConsent() {
+    try { return sessionChoice ?? localStorage.getItem(CONSENT_KEY); }
+    catch { return sessionChoice; }
+  }
   const tagId = document
     .querySelector('meta[name="google-tag-id"]')
     ?.content.trim();
@@ -16,15 +22,22 @@
   const hasValidTagId = isAnalyticsId || isTagManagerId;
   const hasValidClarityId = /^[a-z0-9]+$/i.test(clarityId || '');
 
-  const showBanner = () => {
+  let returnFocus;
+  const showBanner = (event) => {
     if (banner) {
       banner.hidden = false;
+      if (event) {
+        returnFocus = event.currentTarget;
+        rejectButton?.focus();
+      }
     }
   };
 
   const hideBanner = () => {
     if (banner) {
       banner.hidden = true;
+      returnFocus?.focus();
+      returnFocus = undefined;
     }
   };
 
@@ -100,11 +113,13 @@
   };
 
   const saveConsent = (consent) => {
-    const wasGranted = localStorage.getItem(CONSENT_KEY) === 'granted';
-    localStorage.setItem(CONSENT_KEY, consent);
+    const wasGranted = readConsent() === 'granted';
+    sessionChoice = consent;
+    try { localStorage.setItem(CONSENT_KEY, consent); } catch { /* Solo durante esta visita. */ }
     hideBanner();
 
     if (consent === 'granted') {
+      if (isAnalyticsId) window[`ga-disable-${tagId}`] = false;
       loadAnalytics();
       loadClarity();
     } else {
@@ -124,7 +139,38 @@
   rejectButton?.addEventListener('click', () => saveConsent('denied'));
   settingsButtons.forEach((button) => button.addEventListener('click', showBanner));
 
-  const storedConsent = localStorage.getItem(CONSENT_KEY);
+  // Solo identificadores públicos del catálogo. Nunca incluir mensajes del formulario.
+  const allowed = new Set(['view_item_list', 'select_item', 'view_item', 'demo_start',
+    'tool_start', 'tool_complete', 'project_request_start', 'general_request_start', 'project_step', 'contact_copy', 'contact_error', 'contact_email_click',
+    'begin_checkout', 'purchase', 'generate_lead', 'tool_download', 'tool_copy', 'compare_plans', 'select_plan']);
+  window.trackStudio = (event, item) => {
+    if (!allowed.has(event) || readConsent() !== 'granted') return;
+    const params = item ? { item_id: item } : {};
+    window.gtag?.('event', event, params);
+  };
+  document.addEventListener('click', event => {
+    if (event.target.closest('.result a[download]')) window.trackStudio('tool_download', tool);
+    if (event.target.closest('#compare')?.getAttribute('aria-expanded') === 'true') window.trackStudio('compare_plans');
+    const chosen = event.target.closest('.offers [data-package]');
+    if (chosen) window.trackStudio('select_plan', chosen.dataset.package);
+    const link = event.target.closest('[data-event], a[href^="mailto:"]');
+    if (link) window.trackStudio(link.dataset.event || 'contact_email_click', link.closest('[data-item]')?.dataset.item);
+  });
+  const catalog = document.querySelector('.catalog');
+  if (catalog && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || readConsent() !== 'granted') return;
+      window.trackStudio('view_item_list');
+      observer.disconnect();
+    });
+    observer.observe(catalog);
+  }
+
+  const tool = document.querySelector('[data-tool]')?.dataset.tool ||
+    (document.querySelector('#herramienta [data-checker]') ? 'contraste' : null);
+  if (tool) window.trackStudio('view_item', tool);
+
+  const storedConsent = readConsent();
 
   if (storedConsent === 'granted') {
     loadAnalytics();

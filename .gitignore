@@ -1,0 +1,6 @@
+/_privado/
+__pycache__/
+
+_server/.dev.vars*
+_server/.env*
+_server/.wrangler/
