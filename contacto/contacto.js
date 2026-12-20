@@ -35,6 +35,12 @@
     steps.forEach((field, i) => { field.hidden = i !== index; });
     project.querySelectorAll('.progress span').forEach((el, i) => el.classList.toggle('filled', i <= index));
     project.querySelector('.step-label').textContent = 'Paso ' + (index + 1) + ' de 3';
+    if (index === 1) {
+      const choice = project.querySelector('.choices input:checked').closest('label');
+      const name = choice.querySelector('strong').textContent;
+      const detail = choice.querySelector('small').textContent;
+      project.querySelector('.selected-service').textContent = name + ' · ' + detail + (detail.includes('€') ? ' sin IVA' : '');
+    }
     if (index === 2) {
       project.querySelector('.recap p').textContent = [project.elements.producto.value, budget.value,
         project.elements.plazo.value, project.elements.mensaje.value.trim()].filter(Boolean).join('\n');
@@ -189,7 +195,7 @@
 
   if (plan) plan.checked = true;
   updateBudget();
-  go(0, false);
+  go(plan ? 1 : 0, false);
   choose(params.get('tipo'));
   panel.hidden = false;
 })();

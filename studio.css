@@ -298,6 +298,24 @@ summary::-webkit-details-marker { display:none; }
 .tool-link small { display: block; color: var(--muted); font-size: .93rem; }
 .tool-link:hover strong { color: var(--focus); }
 .library strong { font-size: 1.1rem; }
+.studio .library-consent { position: static; margin: 1rem auto; width: calc(100% - 2rem); }
+.tool-search { margin-top: 1.5rem; }
+.tool-search label { display: block; margin-bottom: .5rem; }
+.tool-search input {
+  width: 100%; max-width: 38rem; padding: .85rem 1rem; font: inherit;
+  background: var(--panel); color: var(--text); border: 1px solid #838982; border-radius: var(--corner);
+}
+.tool-search input::placeholder { color: #b7bbb6; }
+.tool-search .filters { margin-top: 1rem; }
+.tool-search [role=status] { font-size: .95rem; }
+.studio .tool-group h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 2rem 0 .7rem; }
+.tool-group .library { margin-top: 0; grid-template-columns: 1fr; }
+@media (min-width: 1080px) {
+  .tool-group .library { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+.offers h4 small {
+  display: block; font-size: .9rem; letter-spacing: .06em; color: var(--label); margin-bottom: .65rem;
+}
 .studio .utility, .studio #pedido { min-width: 0; gap: .6rem; }
 .utility { padding: var(--space); background: var(--surface-strong); border-radius: var(--radius-md); }
 .utility input, .utility textarea, .studio #pedido input {

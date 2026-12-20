@@ -211,7 +211,43 @@ async function convert(photo, options, ticket) {
   download(url, photo.name.replace(/\.[^.]+$/, '') + (kind === 'webp' ? '.webp' : '.jpg'), 'Descargar ' + (kind === 'webp' ? 'WebP' : 'JPEG'), card);
 }
 
-const renderers = { paleta: palette, qr: qrPreview, tarifa: rate, firma: signature, utm: campaign };
+function gradient({ start, end, angle }) {
+  const fill = `linear-gradient(${angle}deg, ${start}, ${end})`;
+  const sample = node('div', '');
+  Object.assign(sample.style, { background: fill, height: '10rem', borderRadius: 'var(--corner)' });
+  const css = 'background: ' + fill + ';';
+  node('p', css);
+  copy(css, 'Copiar CSS');
+}
+
+function resize({ width, height, target }) {
+  const scaled = Math.round(target * height / width);
+  if (!scaled) throw Error('Aumenta el nuevo ancho para obtener al menos un píxel de altura.');
+  const size = target + ' × ' + scaled + ' px';
+  node('strong', size);
+  copy(size, 'Copiar dimensiones');
+}
+
+function slug({ title }) {
+  const value = title.normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  if (!value) throw Error('Introduce algún número o letra latina.');
+  node('p', value).style.overflowWrap = 'anywhere';
+  copy(value, 'Copiar slug');
+}
+
+function countText({ body }) {
+  const words = body.match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}]*/gu)?.length || 0;
+  const characters = Array.from(body.normalize('NFC')).length;
+  node('strong', words + (words === 1 ? ' palabra' : ' palabras'));
+  node('p', characters + (characters === 1 ? ' carácter' : ' caracteres'));
+  node('p', 'Lectura estimada: ' + Math.ceil(words / 200) + ' min');
+}
+
+const renderers = {
+  paleta: palette, qr: qrPreview, tarifa: rate, firma: signature, utm: campaign,
+  degradado: gradient, proporcion: resize, slug, contador: countText
+};
 function resetPreview() {
   revision++;
   for (const url of links) URL.revokeObjectURL(url);
@@ -312,7 +348,7 @@ if (isImage) {
     });
   }
   feedback.textContent = 'Elige tus archivos para comparar el original y el resultado. Se procesan en este dispositivo.';
-} else if (['paleta', 'tarifa'].includes(kind)) {
+} else if (['paleta', 'tarifa', 'degradado', 'proporcion', 'slug', 'contador'].includes(kind)) {
   render();
 } else {
   const examples = {

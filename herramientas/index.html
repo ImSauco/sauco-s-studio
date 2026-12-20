@@ -6,7 +6,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 	<!-- SEO / Social sharing -->
-	<meta name="description" content="Ocho herramientas para diseño, imágenes, campañas y trabajo freelance. Sin registro.">
+	<meta name="description" content="Doce herramientas para diseño, imágenes, marketing, SEO y trabajo freelance. Sin registro.">
 	<meta name="robots" content="index, follow">
 	<meta name="theme-color" content="#0B0B0C">
 	<meta name="google-tag-id" content="G-ZEQ8CTJPDC">
@@ -15,7 +15,7 @@
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="https://gomadez.com/herramientas/">
 	<meta property="og:title" content="Herramientas gratuitas | Gomadez">
-	<meta property="og:description" content="Ocho herramientas para diseño, imágenes, campañas y trabajo freelance. Sin registro.">
+	<meta property="og:description" content="Doce herramientas para diseño, imágenes, marketing, SEO y trabajo freelance. Sin registro.">
 	<meta property="og:site_name" content="Gomadez">
 	<meta property="og:image" content="https://gomadez.com/media/logos/gomadez-social.png">
 	<meta property="og:image:type" content="image/png">
@@ -24,7 +24,7 @@
 	<meta property="og:image:alt" content="Gomadez · Digital Product Studio">
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="Herramientas gratuitas | Gomadez">
-	<meta name="twitter:description" content="Ocho herramientas para diseño, imágenes, campañas y trabajo freelance. Sin registro.">
+	<meta name="twitter:description" content="Doce herramientas para diseño, imágenes, marketing, SEO y trabajo freelance. Sin registro.">
 	<meta name="twitter:image" content="https://gomadez.com/media/logos/gomadez-social.png">
 	<title>Herramientas gratuitas | Gomadez</title>
 
@@ -39,14 +39,14 @@
 	<link rel="apple-touch-icon" sizes="180x180" href="../media/logos/apple-touch-icon.png">
 	<link rel="manifest" href="../media/logos/site.webmanifest">
 
-	<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Herramientas gratuitas", "description": "Ocho herramientas para diseño, imágenes, campañas y trabajo freelance. Sin registro.", "url": "https://gomadez.com/herramientas/"}</script>
+	<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Herramientas gratuitas", "description": "Doce herramientas para diseño, imágenes, marketing, SEO y trabajo freelance. Sin registro.", "url": "https://gomadez.com/herramientas/"}</script>
 
 	<!-- Tipografias y estilos -->
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="../styles.css?v=studio4">
-	<link rel="stylesheet" href="../studio.css?v=studio4">
+	<link rel="stylesheet" href="../studio.css?v=studio6">
 </head>
 
 <body class="studio">
@@ -79,9 +79,9 @@
 				<span></span>
 			</button>
 			<nav id="site-nav" class="site-nav" aria-label="Principal">
-				<a href="../#productos">Destacados</a>
+				<a href="../#proyectos">Proyectos</a>
 				<a href="../herramientas/">Herramientas</a>
-				<a href="../#a-medida">A medida</a>
+				<a href="../#a-medida">Servicios</a>
 				<a href="../#estudio">Estudio</a>
 				<a class="nav-cta" href="../contacto/?origen=herramientas">Pedir presupuesto</a>
 			</nav>
@@ -92,21 +92,51 @@
 				<p class="section-tag">Gomadez · Biblioteca</p>
 				<h1>Herramientas <span class="title-accent title-accent-serif">gratuitas.</span></h1>
 				<p>Sin registro. Los cálculos y la edición de archivos se hacen en tu navegador.</p>
-				<div class="filters" role="group" aria-label="Filtrar por tarea" hidden>
-					<button data-filter="" aria-pressed="true">Todas</button>
-					<button data-filter="contraste paleta">Diseño</button>
-					<button data-filter="webp comprimir">Imágenes</button>
-					<button data-filter="qr utm">Campañas</button>
-					<button data-filter="tarifa firma">Trabajo</button>
+				<div class="tool-search" hidden>
+					<label for="search-tools">Buscar herramientas</label>
+					<input type="search" id="search-tools" placeholder="Prueba con «reducir peso» o «QR»">
+					<div class="filters" role="group" aria-label="Filtrar por categoría">
+						<button data-filter="" aria-pressed="true">Todas</button>
+						<button data-filter="diseno" aria-pressed="false">Diseño</button>
+						<button data-filter="imagenes" aria-pressed="false">Imágenes</button>
+						<button data-filter="marketing" aria-pressed="false">Marketing y SEO</button>
+						<button data-filter="trabajo" aria-pressed="false">Trabajo</button>
+					</div>
+					<p role="status"></p>
+					<button class="plain" id="clear-tools" hidden>Mostrar todas las herramientas</button>
 				</div>
-				<div class="library"><a class="tool-link" href="contraste/" data-event="select_item" data-item="contraste"><b aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20 M12 2v20 M15 5v14 M18 8v8"/></svg></b><span><strong>Contraste de color</strong><small>Comprueba si un texto se lee bien sobre su fondo.</small></span></a>
-<a class="tool-link" href="qr/" data-event="select_item" data-item="qr"><b aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h3v3h4v4 M14 20v1 M21 14v1"/></svg></b><span><strong>Generador de QR</strong><small>Convierte una URL o un texto en un QR descargable.</small></span></a>
-<a class="tool-link" href="paleta/" data-event="select_item" data-item="paleta"><b aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v15a3.5 3.5 0 0 1-7 0z M10 10l6-6 5 5-11 11 M15 15h6v6H7 M6.5 17v1"/></svg></b><span><strong>Paleta de colores</strong><small>Crea cinco tonos a partir de un color y copia sus códigos HEX.</small></span></a>
-<a class="tool-link" href="webp/" data-event="select_item" data-item="webp"><b aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l5-6 4 4 4-5 5 6 M8 8h.1"/></svg></b><span><strong>Conversor a WebP</strong><small>Convierte fotos PNG o JPEG en imágenes WebP para tu web.</small></span></a>
-<a class="tool-link" href="comprimir/" data-event="select_item" data-item="comprimir"><b aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l6 6 M3 9h6V3 M21 3l-6 6 M15 3v6h6 M3 21l6-6 M3 15h6v6 M21 21l-6-6 M15 21v-6h6"/></svg></b><span><strong>Compresor de imágenes</strong><small>Ajusta el tamaño y la calidad de una foto antes de descargarla en JPEG.</small></span></a>
-<a class="tool-link" href="utm/" data-event="select_item" data-item="utm"><b aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14l4-4 M8 11l-3 3a4 4 0 0 0 6 6l3-3 M16 13l3-3a4 4 0 0 0-6-6l-3 3"/></svg></b><span><strong>Enlaces UTM</strong><small>Identifica el origen de las visitas a una campaña con una URL etiquetada.</small></span></a>
-<a class="tool-link" href="tarifa/" data-event="select_item" data-item="tarifa"><b aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h16v20H4z M8 7h8 M8 12h1 M12 12h1 M16 12h.2 M8 16h1 M12 16h1 M16 16h.2"/></svg></b><span><strong>Tarifa freelance</strong><small>Estima tu tarifa por hora según tus costes y tus horas facturables.</small></span></a>
-<a class="tool-link" href="firma/" data-event="select_item" data-item="firma"><b aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2z M2 6l10 7L22 6"/></svg></b><span><strong>Firma de correo</strong><small>Prepara una firma con tus datos de contacto y cópiala para tu correo.</small></span></a></div>
+				<section class="tool-group" id="diseno" aria-labelledby="heading-diseno">
+					<h2 id="heading-diseno">Diseño</h2>
+					<div class="library">
+						<a data-keywords="accesibilidad wcag texto fondo" class="tool-link" href="contraste/" data-event="select_item" data-item="contraste"><b aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20 M12 2v20 M15 5v14 M18 8v8"/></svg></b><span><strong>Contraste de color</strong><small>Comprueba si un texto se lee bien sobre su fondo.</small></span></a>
+						<a data-keywords="colores hex tonos" class="tool-link" href="paleta/" data-event="select_item" data-item="paleta"><b aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v15a3.5 3.5 0 0 1-7 0z M10 10l6-6 5 5-11 11 M15 15h6v6H7 M6.5 17v1"/></svg></b><span><strong>Paleta de colores</strong><small>Crea cinco tonos a partir de un color y copia sus códigos HEX.</small></span></a>
+						<a data-keywords="gradiente fondo css" class="tool-link" href="degradado/" data-event="select_item" data-item="degradado"><b aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z M7 3v18 M11 3v18 M14 3v18 M16 3v18 M18 3v18"/></svg></b><span><strong>Degradados CSS</strong><small>Combina dos colores y copia el fondo CSS para tu web.</small></span></a>
+					</div>
+				</section>
+				<section class="tool-group" id="imagenes" aria-labelledby="heading-imagenes">
+					<h2 id="heading-imagenes">Imágenes</h2>
+					<div class="library">
+						<a data-keywords="convertir formato jpg png" class="tool-link" href="webp/" data-event="select_item" data-item="webp"><b aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l5-6 4 4 4-5 5 6 M8 8h.1"/></svg></b><span><strong>Conversor a WebP</strong><small>Convierte fotos PNG o JPEG en imágenes WebP para tu web.</small></span></a>
+						<a data-keywords="reducir peso tamaño optimizar fotos" class="tool-link" href="comprimir/" data-event="select_item" data-item="comprimir"><b aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l6 6 M3 9h6V3 M21 3l-6 6 M15 3v6h6 M3 21l6-6 M3 15h6v6 M21 21l-6-6 M15 21v-6h6"/></svg></b><span><strong>Compresor de imágenes</strong><small>Ajusta el tamaño y la calidad de una foto antes de descargarla en JPEG.</small></span></a>
+						<a data-keywords="dimensiones alto ancho escala tamaño" class="tool-link" href="proporcion/" data-event="select_item" data-item="proporcion"><b aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M8 14l8-6 M8 10v4h4 M12 8h4v4"/></svg></b><span><strong>Proporciones de imagen</strong><small>Calcula la altura que conserva las proporciones al cambiar el ancho.</small></span></a>
+					</div>
+				</section>
+				<section class="tool-group" id="marketing" aria-labelledby="heading-marketing">
+					<h2 id="heading-marketing">Marketing y SEO</h2>
+					<div class="library">
+						<a data-keywords="código enlace" class="tool-link" href="qr/" data-event="select_item" data-item="qr"><b aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h3v3h4v4 M14 20v1 M21 14v1"/></svg></b><span><strong>Generador de QR</strong><small>Convierte una URL o un texto en un QR descargable.</small></span></a>
+						<a data-keywords="analítica campañas seguimiento" class="tool-link" href="utm/" data-event="select_item" data-item="utm"><b aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14l4-4 M8 11l-3 3a4 4 0 0 0 6 6l3-3 M16 13l3-3a4 4 0 0 0-6-6l-3 3"/></svg></b><span><strong>Enlaces UTM</strong><small>Identifica el origen de las visitas a una campaña con una URL etiquetada.</small></span></a>
+						<a data-keywords="url seo título" class="tool-link" href="slug/" data-event="select_item" data-item="slug"><b aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4L9 20 M7 8l-4 4 4 4 M17 8l4 4-4 4"/></svg></b><span><strong>Generador de slugs</strong><small>Convierte un título en un fragmento de URL fácil de leer y compartir.</small></span></a>
+					</div>
+				</section>
+				<section class="tool-group" id="trabajo" aria-labelledby="heading-trabajo">
+					<h2 id="heading-trabajo">Trabajo</h2>
+					<div class="library">
+						<a data-keywords="precio hora presupuesto" class="tool-link" href="tarifa/" data-event="select_item" data-item="tarifa"><b aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h16v20H4z M8 7h8 M8 12h1 M12 12h1 M16 12h.2 M8 16h1 M12 16h1 M16 16h.2"/></svg></b><span><strong>Tarifa freelance</strong><small>Estima tu tarifa por hora según tus costes y tus horas facturables.</small></span></a>
+						<a data-keywords="email correo electrónico" class="tool-link" href="firma/" data-event="select_item" data-item="firma"><b aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2z M2 6l10 7L22 6"/></svg></b><span><strong>Firma de correo</strong><small>Prepara una firma con tus datos de contacto y cópiala para tu correo.</small></span></a>
+						<a data-keywords="contar caracteres texto lectura" class="tool-link" href="contador/" data-event="select_item" data-item="contador"><b aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18 M3 10h13 M3 15h18 M3 20h10"/></svg></b><span><strong>Contador de palabras</strong><small>Cuenta palabras y caracteres y estima cuánto se tarda en leer tu texto.</small></span></a>
+					</div>
+				</section>
 				<a class="more" href="../contacto/?origen=herramientas">¿Necesitas una herramienta a medida? ↗</a>
 			</section>
 		</main>
@@ -121,7 +151,7 @@
 		</footer>
 	</div>
 
-	<div class="cookie-banner" data-cookie-banner hidden role="dialog" aria-modal="false" aria-labelledby="cookie-title">
+	<div class="cookie-banner library-consent" data-cookie-banner hidden role="dialog" aria-modal="false" aria-labelledby="cookie-title">
 		<div class="cookie-banner-copy">
 			<p id="cookie-title">¿Permites usar Analytics y Clarity para mejorar la web? <a href="../legal/#cookies">Ver cookies</a></p>
 		</div>
@@ -133,7 +163,7 @@
 
 	<!-- Scripts -->
 	<script src="../analytics.js?v=contact1"></script>
-	<script src="../app.js?v=contact1"></script>
+	<script src="../app.js?v=library2"></script>
 
 </body>
 </html>

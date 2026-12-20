@@ -70,18 +70,44 @@ if (compare) {
   plans.forEach(plan => plan.addEventListener('toggle', syncPlans));
   syncPlans();
 }
-const filters = document.querySelector('.filters');
-if (filters) {
-  filters.hidden = false;
+const searchPanel = document.querySelector('.tool-search');
+if (searchPanel) {
+  const filters = searchPanel.querySelector('.filters');
+  const search = searchPanel.querySelector('input');
+  const clear = searchPanel.querySelector('#clear-tools');
+  const normalize = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  const groups = [...document.querySelectorAll('.tool-group')];
+  const cards = groups.flatMap(group => [...group.querySelectorAll('.tool-link')].map(link => ({
+    link, group, text: normalize([group.querySelector('h2').textContent, link.querySelector('strong').textContent,
+      link.querySelector('small').textContent, link.dataset.keywords].join(' '))
+  })));
+  function filterTools() {
+    const category = filters.querySelector('[aria-pressed=true]').dataset.filter;
+    const words = normalize(search.value.trim()).split(/\s+/);
+    let count = 0;
+    for (const {link, group, text} of cards) {
+      link.hidden = Boolean(category && group.id !== category) || !words.every(word => text.includes(word));
+      if (!link.hidden) count++;
+    }
+    groups.forEach(group => group.hidden = !group.querySelector('.tool-link:not([hidden])'));
+    searchPanel.querySelector('[role=status]').textContent = count === 0 ? 'Sin resultados. Prueba otra palabra o categoría.'
+      : count === 1 ? '1 herramienta' : count + ' herramientas';
+    clear.hidden = count !== 0;
+  }
+  searchPanel.hidden = false;
+  search.oninput = filterTools;
+  clear.onclick = () => {
+    search.value = '';
+    filters.querySelector('[data-filter=""]').click();
+    search.focus();
+  };
   filters.onclick = event => {
     const button = event.target.closest('button');
     if (!button) return;
     filters.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    const allowed = button.dataset.filter.split(' ');
-    document.querySelectorAll('.tool-link').forEach(link => {
-      link.hidden = !!button.dataset.filter && !allowed.includes(link.dataset.item);
-    });
+    filterTools();
   };
+  filterTools();
 }
 // El cursor conserva el anillo original sin un bucle de animación en reposo.
 const ring = document.querySelector('.custom-cursor-ring');
