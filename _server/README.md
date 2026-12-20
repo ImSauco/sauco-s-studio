@@ -1,6 +1,6 @@
-# Contacto de Gomadez
+# Alternativas de envío inactivas
 
-La página /contacto/ comprueba GET /api/contacto en el mismo dominio. Si no recibe JSON con ready igual a true, ofrece copiar el mensaje o prepararlo en el correo local. Solo POST con respuesta sent igual a true muestra la confirmación. Se confirma la aceptación del proveedor, no la entrega en bandeja de entrada.
+Los formularios de /contacto/ utilizan Formspree directamente. El Worker y el servicio SMTP de esta carpeta no intervienen en el envío. Para cambiar de proveedor habría que adaptar también el cliente y el aviso de privacidad.
 
 ## Cloudflare Workers y Resend
 

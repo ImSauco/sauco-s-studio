@@ -93,17 +93,17 @@
 				<h1>Hablemos <span class="title-accent title-accent-serif">de tu idea.</span></h1>
 				<p id="intro-copy">Soy Jaime, la persona detrás de Gomadez. Cuéntame qué necesitas y te responderé para concretar el alcance, el presupuesto y los plazos.</p>
 				<div class="channels">
-					<a href="mailto:info@gomadez.com">info@gomadez.com</a>
+					<a href="mailto:jaime@gomadez.com">jaime@gomadez.com</a>
 					<a href="https://wa.me/34696591974">WhatsApp ↗</a>
 				</div>
 			</div>
-			<noscript>Puedes escribir a info@gomadez.com o activar JavaScript para usar los formularios.</noscript>
+			<noscript>Puedes escribir a jaime@gomadez.com o activar JavaScript para usar los formularios.</noscript>
 			<div class="contact-panel" data-clarity-mask="true" hidden>
 				<div class="modes" role="group" aria-label="Tipo de consulta">
 					<button type="button" data-type="proyecto" aria-pressed="true">Proyecto</button>
 					<button type="button" data-type="general" aria-pressed="false">Consulta general</button>
 				</div>
-				<form id="proyecto" novalidate method="post">
+				<form id="proyecto" novalidate method="post" action="https://formspree.io/f/maejdraj">
 					<div class="progress"><span></span><span></span><span></span></div>
 					<p class="step-label"></p>
 					<fieldset>
@@ -138,27 +138,27 @@
 						<div class="recap"><strong>Tu proyecto</strong><button class="plain" type="button" id="edit">Editar</button><p></p></div>
 						
 						<p class="notice">Usaré estos datos para responder a tu mensaje. <a href="../legal/#privacidad">Privacidad</a></p>
-						<label class="trap" aria-hidden="true">Dejar vacío<input name="website" autocomplete="off" tabindex="-1"></label>
+						<label class="trap" aria-hidden="true">Dejar vacío<input name="_gotcha" autocomplete="off" tabindex="-1"></label>
 						<div class="actions"><button class="plain" type="button" data-back>← Atrás</button>
-							<button type="submit" class="button button-primary" data-send>Preparar correo</button>
+							<button type="submit" class="button button-primary" data-send>Enviar proyecto</button>
 							<button type="button" class="plain" data-copy>Copiar mensaje</button>
 						</div>
-						<p class="notice" data-mode>Revisa y envía el mensaje desde tu aplicación de correo. Si no se abre, copia el texto y envíalo a info@gomadez.com.</p>
+						<p class="notice" data-mode>El mensaje se envía a jaime@gomadez.com a través de Formspree.</p>
 						<p role="status" class="feedback"></p>
 					</fieldset>
 				</form>
-				<form id="general" hidden novalidate method="post">
+				<form id="general" hidden novalidate method="post" action="https://formspree.io/f/maejdraj">
 					<fieldset>
 						<legend>¿En qué puedo ayudarte?</legend>
 						<label>Nombre<input name="nombre" autocomplete="name" maxlength="90" required></label>
 						<label>Correo electrónico<input name="email" type="email" autocomplete="email" maxlength="200" required></label><label>Mensaje<textarea name="mensaje" rows="5" required maxlength="800" placeholder="Escribe tu duda, incidencia o propuesta de colaboración."></textarea></label>
 						<p class="notice">Usaré estos datos para responder a tu mensaje. <a href="../legal/#privacidad">Privacidad</a></p>
-						<label class="trap" aria-hidden="true">Dejar vacío<input name="website" autocomplete="off" tabindex="-1"></label>
+						<label class="trap" aria-hidden="true">Dejar vacío<input name="_gotcha" autocomplete="off" tabindex="-1"></label>
 						<div class="actions">
-							<button type="submit" class="button button-primary" data-send>Preparar correo</button>
+							<button type="submit" class="button button-primary" data-send>Enviar consulta</button>
 							<button type="button" class="plain" data-copy>Copiar mensaje</button>
 						</div>
-						<p class="notice" data-mode>Revisa y envía el mensaje desde tu aplicación de correo. Si no se abre, copia el texto y envíalo a info@gomadez.com.</p>
+						<p class="notice" data-mode>El mensaje se envía a jaime@gomadez.com a través de Formspree.</p>
 						<p role="status" class="feedback"></p>
 					</fieldset>
 				</form>
@@ -195,6 +195,6 @@
 	<script src="../analytics.js?v=contact1"></script>
 	<script src="../app.js?v=contact1"></script>
 
-	<script src="contacto.js"></script>
+	<script src="contacto.js?v=formspree1"></script>
 </body>
 </html>

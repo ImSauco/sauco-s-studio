@@ -15,9 +15,7 @@
   let step = 0;
   let active;
   let sending = false;
-  let direct = false;
   const sent = new Set();
-  const attempts = new WeakMap();
 
   function updateBudget() {
     const previous = budget.value;
@@ -138,9 +136,9 @@
       const text = body(payload(form));
       try {
         await navigator.clipboard.writeText(text);
-        status.textContent = 'Mensaje copiado. Pégalo en un correo a info@gomadez.com.';
+        status.textContent = 'Mensaje copiado. Pégalo en un correo a jaime@gomadez.com.';
         track('contact_copy', form.id);
-      } catch { window.prompt('Copia este mensaje para info@gomadez.com', text); }
+      } catch { window.prompt('Copia este mensaje para jaime@gomadez.com', text); }
     };
     form.onsubmit = async event => {
       event.preventDefault();
@@ -151,33 +149,26 @@
       }
       if (!valid(last)) return;
       const data = payload(form);
-      if (data.website) return;
-      if (!direct) {
-        status.textContent = 'Si no se abre tu aplicación de correo, copia el mensaje y envíalo a info@gomadez.com.';
-        track('contact_email_click', form.id);
-        location.href = 'mailto:info@gomadez.com?subject=' + encodeURIComponent('Gomadez · ' + data.producto) + '&body=' + encodeURIComponent(body(data));
-        return;
-      }
-      const json = JSON.stringify(data);
-      if (attempts.get(form)?.json !== json) attempts.set(form, {json, id: crypto.randomUUID()});
+      if (data._gotcha) return;
+      const subject = 'Gomadez · ' + data.producto;
       sending = true;
       panel.setAttribute('aria-busy','true');
       modes.forEach(b => b.disabled = true);
       last.disabled = true;
       status.textContent = 'Enviando…';
       try {
-        const response = await fetch('/api/contacto', {
-          method:'POST', headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({...data, id:attempts.get(form).id}), signal:AbortSignal.timeout(20000)
+        const response = await fetch(form.action, {
+          method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
+          body:JSON.stringify({...data, subject}), signal:AbortSignal.timeout(20000)
         });
         if (response.status === 429) {
           status.textContent = 'Hay demasiados intentos. Espera un minuto antes de volver a enviar.';
           track('contact_error', 'limit');
           return;
         }
-        if (!response.ok || (await response.json()).sent !== true) throw Error();
+        const result = await response.json();
+        if (!response.ok || result.ok === false || result.errors?.length || result.error) throw Error();
         sent.add(form);
-        attempts.delete(form);
         form.reset();
         if (form === project) { updateBudget(); go(0, false); project.querySelector('.recap p').textContent = ''; }
         status.textContent = '';
@@ -185,7 +176,7 @@
         thanks.querySelector('h2').focus();
         track('generate_lead', form.id);
       } catch {
-        status.textContent = 'No se pudo confirmar el envío. Conservamos tu texto aquí. Puedes reintentar o copiarlo y escribir a info@gomadez.com.';
+        status.textContent = 'No se pudo confirmar el envío. Conservamos tu texto aquí. Puedes reintentar o copiarlo y escribir a jaime@gomadez.com.';
         track('contact_error', 'delivery');
       } finally {
         sending = false;
@@ -201,15 +192,4 @@
   go(0, false);
   choose(params.get('tipo'));
   panel.hidden = false;
-  if (location.protocol !== 'file:') {
-    fetch('/api/contacto', {cache:'no-store',headers:{Accept:'application/json'}})
-      .then(response => response.ok ? response.json() : null)
-      .then(config => {
-        if (config?.ready !== true) return;
-        direct = true;
-        project.querySelector('[data-send]').textContent = 'Enviar proyecto';
-        general.querySelector('[data-send]').textContent = 'Enviar consulta';
-        panel.querySelectorAll('[data-mode]').forEach(el => { el.textContent = 'Envío directo a info@gomadez.com.'; });
-      }).catch(() => {});
-  }
 })();
